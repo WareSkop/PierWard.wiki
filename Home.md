@@ -3,7 +3,7 @@
 **PierWard** is a lightweight, self-hosted management platform for **Docker** and **Podman Compose** stacks. It separates a central **Control Plane (Hub)** from lightweight **Host Agents** and optional **Proxy-Agent** relays for isolated or air-gapped networks—with **outbound-only WebSocket connections**, **GitOps versioning + `age`-encrypted secrets**, **database-consistent Restic backups**, **centralized IPAM**, **compressed logs & metrics**, and **1-click `Hub → Proxy → Agents` chain self-updates**.
 
 ---
-
+<img width="1530" height="819" alt="image" src="https://github.com/user-attachments/assets/51c64779-b965-47ad-af2d-5e754e4ff2fb" />
 ## System Architecture
 
 ```mermaid
