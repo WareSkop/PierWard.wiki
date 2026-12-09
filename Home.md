@@ -4,6 +4,8 @@
 
 ---
 <img width="1530" height="819" alt="image" src="https://github.com/user-attachments/assets/51c64779-b965-47ad-af2d-5e754e4ff2fb" />
+
+---
 ## System Architecture
 
 ```mermaid
