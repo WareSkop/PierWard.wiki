@@ -7,7 +7,8 @@ This guide covers day-to-day configuration of every subsystem inside the PierWar
 ## 1. Initial Setup
 1. Open the Hub URL in your browser (e.g. `https://hub.example.org` or `http://<HUB_IP>:8090`).
 2. Create the initial administrator account (passwords are hashed with Argon2id).
-3. Go to **Git & Secrets** and click **Generate `age` Key** before storing encrypted `.env` secrets, backup credentials, or OCI registry tokens.
+3. Go to **Settings → Git & Secrets → age Encryption** and click **Generate New age Keypair** before storing encrypted `.env` secrets, backup credentials, or OCI registry tokens.
+4. Use the **Dashboard** for a live topology overview (`Hub → Proxy → Agents → Stacks`), or press `Ctrl+K` anywhere to jump to any page, agent, or stack. Toggle Dark/Light mode from the sidebar footer or topbar.
 
 ---
 
@@ -27,10 +28,10 @@ This guide covers day-to-day configuration of every subsystem inside the PierWar
 ---
 
 ## 4. Backups, Database Hooks & Alerts
-- Configure **Backup Targets** (`rest`, `sftp`, `smb`, `nfs`, `local`). For mounted shares (`smb`/`nfs`/`local`), enable **Require Mountpoint** + a marker file so PierWard never backs up into an unmounted directory.
-- Attach **Backup Policies** to stacks with cron schedules and GFS retention (`keep_daily`, `keep_weekly`, `keep_monthly`, `prune`).
+- Configure **Backup Targets** (`hub` for zero-config `.tar.zst` Hub pulls, or Restic `rest`, `sftp`, `smb`, `nfs`, `local`). For mounted shares (`smb`/`nfs`/`local`), enable **Enforce mandatory mountpoint check** + a marker file so PierWard never backs up into an unmounted directory.
+- Attach **Backup Policies** to stacks with schedule presets or cron expressions and GFS retention (`keep_daily`, `keep_weekly`, `keep_monthly`, `prune`).
 - Configure per-service strategies (`dump` for Postgres/MariaDB/MySQL/SQLite/Mongo/Redis, `stop` for cold backups, or `none`).
-- Add **Notification Channels** (`webhook`, `ntfy`, `discord`) for backup failures, healthcheck rollbacks, and offline alerts.
+- Add **Notification Channels** (`webhook`, `ntfy`, `discord`) under **Settings → Notifications** for backup failures, healthcheck rollbacks, and offline alerts.
 
 ---
 
@@ -39,7 +40,7 @@ This guide covers day-to-day configuration of every subsystem inside the PierWar
 - Choose **Image Delivery**:
   - `agent_pull`: The Agent checks and pulls directly from upstream registries.
   - `hub_push`: Ideal for air-gapped or proxied Agents—the Hub checks digests, pulls images, and streams them chunked over the WSS/Proxy tunnel into Docker/Podman.
-- Add private **OCI Registries** (`age`-encrypted credentials) and test connectivity directly from the Hub.
+- Add private **OCI Registries** (`age`-encrypted credentials) under **Settings → OCI Registries** and test connectivity directly from the Hub.
 
 ---
 

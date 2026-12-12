@@ -4,7 +4,7 @@
 
 ---
 
-![PierWard Stacks Overview](images/01-stacks-overview.png)
+![PierWard Infrastructure Overview](images/00-dashboard-topology.png)
 
 ---
 
@@ -40,7 +40,9 @@ flowchart LR
 ## Key Capabilities
 
 - **Outbound-Only Hub & Agent Topology:** Agents and Proxy-Agents open outbound `wss://` connections to the Hub. Zero inbound firewall ports are needed on container hosts or remote sites.
-- **Full-Width Web UI & Filterable Agents List:** Uses the full browser window width across every tab, with a searchable/filterable Agents list (by name, IP address, description, status, or type).
+- **Infrastructure Topology Dashboard:** Live overview of `Hub → Proxy-Agents → Runtime Agents → Stacks` (Node Graph & Compact Matrix), KPI health cards, Attention Required action center, and a live Node Inspector.
+- **Collapsible Sidebar, `Ctrl+K` Quick Jump & Dark/Light Themes:** Grouped navigation sidebar, instant `Ctrl+K` command palette to jump to any page, agent, or stack, and a persistent Dark/Light theme toggle.
+- **Unified Settings Hub:** Consolidated **Settings** area for **Git & Secrets**, **OCI Registries**, and **Notifications**.
 - **Zero-Config Hub Backups (`.tar.zst` over WSS) & Restic:** Pull complete stack directories, mounted host paths, DB dumps, and named volumes directly onto the Hub (direct or via Proxy-Agent) with no Agent-side SMB/FTP/restic setup—or use Restic targets (`rest`, `sftp`, `smb`, `nfs`, `local`).
 - **Docker & Podman (Rootful & Rootless):** Unified runtime adapter supporting `docker compose`, `podman compose`, and streaming offline `.tar` / `.tar.gz` / `.tar.zst` image uploads.
 - **Proxy-Agent & Air-Gapped Support:** Static binary (`linux/amd64`, `linux/arm64`, `windows/amd64`, `darwin/arm64`) that relays agent RPCs, Hub-pull backups, and `/v2/` OCI pulls over its outbound WSS tunnel.
@@ -53,7 +55,7 @@ flowchart LR
 
 | Topic | Description |
 | :--- | :--- |
-| **[Web UI & Agents Guide](UI-and-Agents-Guide)** | Full-width UI tour: Stacks, filterable Agents list (Name/IP/Description), and Volumes |
+| **[Web UI & Agents Guide](UI-and-Agents-Guide)** | Topology Dashboard, collapsible sidebar, Dark/Light themes, Stacks, Agents, and Volumes + File Editor |
 | **[Backups & Restore Guide](Backups-and-Restore-Guide)** | What gets backed up, Zero-Config Hub `.tar.zst` backups vs. Restic, Policies (Create/Edit/Delete), and Restore |
 | **[Updates Guide (System & Images)](Updates-Guide)** | PierWard System Updates vs. Container Image Updates, `agent_pull` vs. `hub_push`, Pre-Update Backups & Rollback |
 | **[Git Sync & `age` Secrets Guide](Git-Sync-and-Secrets-Guide)** | What is stored in Git, creating & backing up your `age` key, encrypting `.env`, and 1-Key Recovery |

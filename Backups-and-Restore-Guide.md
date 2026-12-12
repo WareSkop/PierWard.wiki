@@ -21,7 +21,9 @@ Understanding the boundary between **Stack Backups** and **Hub Configuration Bac
 
 ## 2. Step 1: Create a Backup Target
 
-Open the **Backups** tab in PierWard. Every field in the **Backup Targets** section is labeled.
+Open **Backups** in the sidebar. The view is organized into three sub-tabs: **Policies & Runs**, **Snapshots & Restore**, and **Backup Targets**.
+
+Switch to the **Backup Targets** sub-tab and click **+ New Target** to add a destination:
 
 ![Backups — Targets](images/04-backups-targets.png)
 
@@ -32,7 +34,7 @@ Choose **Hub (Local on Hub — .tar.zst via WSS)** when you **do not want to con
 1. **Target Name:** Enter a friendly name, e.g. `hub-backups`.
 2. **Target Type:** Select `Hub (Local on Hub — .tar.zst via WSS)`.
 3. **Hub Backup Directory:** Enter the directory on the **Hub host** where archives should be stored (default: `./data/backups`).
-4. Click **Create Backup Target**.
+4. Click **Create Target**.
 5. Click **Test** on the created card to verify the Hub can write to that directory.
 
 > **How it works (Direct & via Proxy-Agent):**
@@ -50,13 +52,13 @@ Choose a Restic target if you want deduplicated, encrypted backups stored direct
 
 ## 3. Step 2: Create, Edit, Run & Delete Backup Policies
 
-Scroll down to **Backup Policies & Schedules**:
+Switch to the **Policies & Runs** sub-tab and click **+ New Policy**:
 
 ![Backups — Policies and Runs](images/05-backups-policies.png)
 
 1. **Stack:** Select the stack you want to protect (e.g. `nextcloud`).
 2. **Backup Target:** Select your target (e.g. `hub-backups (hub)`).
-3. **Cron Schedule:** Enter a 5-field cron schedule (e.g. `0 3 * * *` for 03:00 every night).
+3. **Schedule Preset / Cron Schedule:** Pick a preset (`Daily at 03:00`, `Daily at 00:00`, `Weekly (Sunday 04:00)`, `Every 6 hours`) or enter a custom 5-field cron schedule.
 4. **Retention (GFS):**
    - **Keep Daily:** Number of daily snapshots to keep (e.g. `7`).
    - **Keep Weekly:** Number of weekly snapshots to keep (e.g. `4`).
@@ -76,15 +78,16 @@ All policies appear in **Configured Backup Policies**:
 
 ## 4. Step 3: Browse Snapshots & Restore
 
-In **Snapshot Browser & Restore**:
-1. Select the **Backup Target** and optional **Stack Filter**, then click **Load Snapshots**.
-2. Click **Select for Restore** on any snapshot (or type `latest` in **Snapshot ID**).
-3. Choose the **Target Agent** (can be the original Agent or a new replacement server!) and **Target Path on Agent** (e.g. `/tmp/pierward-restore`).
-4. Click **Restore Snapshot**.
+Switch to the **Snapshots & Restore** sub-tab:
+1. Choose **Restore to Folder** (extracts to a staging path on any Agent) or **Restore to Container / Stack** (stops containers, replaces stack files & volumes, and restarts containers with a live progress bar).
+2. Select the **Backup Target** and optional **Stack Filter**, then click **Load Snapshots**.
+3. Click **Select for Restore** on any snapshot (or type `latest` in **Snapshot ID**).
+4. Choose the **Target Agent** / **Target Stack** (and **Target Path on Agent** for folder restores).
+5. Click **Restore to Folder** or **Restore to Container**.
    - For `hub` targets, the Hub streams the `.tar.zst` archive back over WSS (or via Proxy-Agent), verifies its SHA-256 checksum, and safely extracts it into the target directory.
 
 ---
 
 ## 5. Failure Notifications (Alerts)
 
-Under **Failure Notifications (Alerts)**, you can add a **Webhook (JSON)**, **Ntfy**, or **Discord** channel (with an optional **Secret / Token**) so you are notified immediately if a scheduled backup fails.
+Under **Settings → Notifications**, you can add a **Webhook (JSON)**, **ntfy**, or **Discord** channel (with an optional **Secret / Token**) so you are notified immediately if a scheduled backup fails.

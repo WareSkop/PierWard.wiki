@@ -17,11 +17,11 @@ PierWard separates **updating PierWard itself** from **updating the Docker/Podma
 
 ## 2. PierWard System Updates (Hub → Proxy → Agents)
 
-At the top of the **Updates** tab, you can manage PierWard's own version:
+At the top of the **Updates** page (**System Updates** sub-tab), you can manage PierWard's own version:
 
-1. **GitHub Repository URL:** Enter `https://github.com/WareSkop/PierWard` and click **Save Repository**.
-2. Click **Check GitHub Release** to compare the latest release against your Hub, Proxy-Agents, and Agents.
-3. Click **Update All (Hub → Proxies → Agents)** (or update individual components):
+1. **GitHub Repository URL:** Enter `https://github.com/WareSkop/PierWard` and click **Save & Check**.
+2. Click **Check Now** to compare the latest release against your Hub, Proxy-Agents, and Agents.
+3. Click **Update Entire Chain (Hub → Proxy → Agents)** (or update individual components):
    - **Step 1:** Hub updates itself and restarts.
    - **Step 2:** Proxy-Agents update via the Hub's `/api/v1/system/release-assets/` relay.
    - **Step 3:** Agents update (through the Proxy-Agent if isolated).
@@ -32,7 +32,7 @@ At the top of the **Updates** tab, you can manage PierWard's own version:
 
 ## 3. Container Image Updates for Your Stacks
 
-Scroll to **Image Update Policies & Digest Checks** to configure automatic or notification-only image updates per Stack:
+Switch to the **Stack Images & Policies** sub-tab and click **+ Add / Edit Policy** to configure automatic or notification-only image updates per Stack:
 
 ### Step-by-Step Setup
 
@@ -58,4 +58,4 @@ Scroll to **Image Update Policies & Digest Checks** to configure automatic or no
 
 - Click **Check All Stacks** to run an immediate `HEAD` digest check across all configured stacks without downloading image layers.
 - Under **Configured Update Policies**, you can **Edit** or **Delete** any stack's policy at any time.
-- Under **Private OCI Registries**, you can store credentials (`age`-encrypted) for private registries like GHCR, Harbor, or Docker Hub.
+- Under **Settings → OCI Registries** (also linked via the **OCI Registries** button), you can store credentials (`age`-encrypted) for private registries like GHCR, Harbor, or Docker Hub.
